@@ -24,19 +24,34 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Check Pages source
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          build_type=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '.build_type' 2>/dev/null || echo none)
+          echo "build_type=${build_type}" >> "$GITHUB_OUTPUT"
+          if [ "${build_type}" != "workflow" ]; then
+            echo "::notice::Pages source is '${build_type}'. Set Settings > Pages > Source to 'GitHub Actions' to deploy with this workflow."
+          fi
+
       - name: Collect static files
+        if: steps.check.outputs.build_type == 'workflow'
         run: |
           mkdir -p _site
           cp -R *.html css js img favicon.svg .nojekyll _site/
 
       - name: Configure Pages
+        if: steps.check.outputs.build_type == 'workflow'
         uses: actions/configure-pages@v5
 
       - name: Upload artifact
+        if: steps.check.outputs.build_type == 'workflow'
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
       - name: Deploy to GitHub Pages
+        if: steps.check.outputs.build_type == 'workflow'
         id: deployment
         uses: actions/deploy-pages@v4
