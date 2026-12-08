@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14352a">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Shau Trade, опт хозтоваров и бытовой химии в Костанае (демо)</title>
+  <meta name="description" content="Демо-шаблон сайта оптовой компании: каталог хозтоваров и бытовой химии, заявка без онлайн-оплаты, живой прайс-лист. Данные условные.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/layout.js" defer></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="kicker">Опт в Костанае</p>
+          <h1>Хозтовары и бытовая химия оптом</h1>
+          <p class="hero__lead">
+            Для магазинов, офисов, КСК и клининга. Соберите заявку из каталога, цену увидите сразу, наличие и итог подтвердит менеджер. Онлайн-оплаты нет.
+          </p>
+
+          <form class="search-form" data-search-form role="search" aria-label="Поиск по каталогу">
+            <div class="search-form__row">
+              <span class="search-form__icon" data-icon="search"></span>
+              <label class="visually-hidden" for="hero-search">Товар или артикул</label>
+              <input id="hero-search" name="q" type="search" placeholder="Товар или артикул" autocomplete="off">
+              <button class="btn btn--primary" type="submit">Найти</button>
+            </div>
+          </form>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--large" href="catalog.html">Открыть каталог</a>
+            <a class="btn btn--ghost btn--large" href="price.html">Прайс-лист</a>
+          </div>
+
+          <ul class="hero__facts" aria-label="Что есть на сайте">
+            <li><strong>18</strong><span>позиций в демо-каталоге</span></li>
+            <li><strong>7</strong><span>групп товаров</span></li>
+            <li><strong>0 ₸</strong><span>онлайн-оплаты, только заявка</span></li>
+          </ul>
+
+          <p class="demo-note"><span class="demo-dot" aria-hidden="true"></span>Демо-версия. Название, бренды, цены, фото и реквизиты условные, до загрузки из 1С.</p>
+        </div>
+
+        <div class="hero__sheets">
+          <div class="warehouse-slip" aria-hidden="true">
+            <p class="warehouse-slip__label">Shau Trade</p>
+            <p class="warehouse-slip__code">П-0000</p>
+            <p>Отпуск со склада</p>
+            <p>Вт-Вс, 9:00-17:00</p>
+            <span class="warehouse-slip__stamp">ДЕМО</span>
+          </div>
+
+          <div class="order-sheet" aria-label="Пример заявки">
+          <div class="order-sheet__head">
+            <div>
+              <p class="order-sheet__label">Пример заявки</p>
+              <p class="order-sheet__number">З-0007</p>
+            </div>
+            <p class="order-sheet__date" data-demo-date>01.01.2026</p>
+          </div>
+          <div class="order-sheet__customer">
+            <p>Магазин 1</p>
+            <p>Костанай, адрес уточняется</p>
+            <p>Телефон: +7 (7142) 00-00-00</p>
+          </div>
+          <table class="order-sheet__table">
+            <caption class="visually-hidden">Состав демонстрационной заявки</caption>
+            <thead>
+              <tr>
+                <th scope="col">Товар</th>
+                <th scope="col">Кол-во</th>
+                <th scope="col">Сумма</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Товар 1</td>
+                <td>4</td>
+                <td>4 000 ₸</td>
+              </tr>
+              <tr>
+                <td>Товар 2</td>
+                <td>8</td>
+                <td>16 000 ₸</td>
+              </tr>
+              <tr>
+                <td>Товар 3</td>
+                <td>10</td>
+                <td>30 000 ₸</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="order-sheet__foot">
+            <p>Итого по прайсу</p>
+            <p>50 000 ₸</p>
+          </div>
+          <p class="order-sheet__note">Пример, не настоящая заявка</p>
+          <span class="stamp">ДЕМО</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--categories" aria-labelledby="categories-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Каталог</p>
+            <h2 id="categories-title">Семь групп, по которым проще собирать заказ</h2>
+          </div>
+          <p class="section-head__note">
+            Группы собраны под будущую выгрузку из 1С.
+          </p>
+        </div>
+        <ul class="category-index">
+          <li>
+            <a href="catalog.html?category=moyushchie">
+              <span class="category-index__num">01</span>
+              <span class="category-index__text"><strong>Моющие и чистящие</strong><span>Для полов, стёкол, сантехники и кухни</span></span>
+              <span class="category-index__count" data-category-count="moyushchie"></span>
+            </a>
+          </li>
+          <li>
+            <a href="catalog.html?category=dezinfekciya">
+              <span class="category-index__num">02</span>
+              <span class="category-index__text"><strong>Дезинфекция и антисептика</strong><span>Растворы, салфетки, средства для рук</span></span>
+              <span class="category-index__count" data-category-count="dezinfekciya"></span>
+            </a>
+          </li>
+          <li>
+            <a href="catalog.html?category=stirka">
+              <span class="category-index__num">03</span>
+              <span class="category-index__text"><strong>Стирка</strong><span>Порошки, гели, кондиционеры</span></span>
+              <span class="category-index__count" data-category-count="stirka"></span>
+            </a>
+          </li>
+          <li>
+            <a href="catalog.html?category=gigiena">
+              <span class="category-index__num">04</span>
+              <span class="category-index__text"><strong>Гигиена и бумага</strong><span>Бумага, полотенца, мыло, перчатки</span></span>
+              <span class="category-index__count" data-category-count="gigiena"></span>
+            </a>
+          </li>
+          <li>
+            <a href="catalog.html?category=profhim">
+              <span class="category-index__num">05</span>
+              <span class="category-index__text"><strong>Профхимия для клининга</strong><span>Концентраты для ежедневной уборки</span></span>
+              <span class="category-index__count" data-category-count="profhim"></span>
+            </a>
+          </li>
+          <li>
+            <a href="catalog.html?category=upakovka">
+              <span class="category-index__num">06</span>
+              <span class="category-index__text"><strong>Упаковка и расходники</strong><span>Мешки, плёнка, скотч, губки</span></span>
+              <span class="category-index__count" data-category-count="upakovka"></span>
+            </a>
+          </li>
+          <li>
+            <a href="catalog.html?category=hozyaystvo">
+              <span class="category-index__num">07</span>
+              <span class="category-index__text"><strong>Хозинвентарь</strong><span>Вёдра, швабры, щётки, тележки</span></span>
+              <span class="category-index__count" data-category-count="hozyaystvo"></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--products" aria-labelledby="popular-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Чаще всего берут</p>
+            <h2 id="popular-title">Позиции, с которых удобно начать</h2>
+          </div>
+          <p class="section-head__note">
+            Четыре позиции из демо-каталога.
+          </p>
+        </div>
+        <div class="product-grid" data-popular-grid></div>
+        <p class="demo-note"><span class="demo-dot" aria-hidden="true"></span>Демо-каталог. Товары, бренды и цены условные, до загрузки из 1С.</p>
+      </div>
+    </section>
+
+    <section class="section section--process" aria-labelledby="process-title">
+      <div class="container process">
+        <div class="process__intro">
+          <p class="kicker">Четыре шага без оплаты на сайте</p>
+          <h2 id="process-title">Как заказать</h2>
+          
+        </div>
+        <ol class="process__list">
+          <li>
+            <span class="process__num">01</span>
+            <div>
+              <h3>Собрали заявку</h3>
+              <p>Добавьте товар или артикулы, цена видна сразу.</p>
+            </div>
+          </li>
+          <li>
+            <span class="process__num">02</span>
+            <div>
+              <h3>Отправили</h3>
+              <p>Имя, телефон, город. Оплата не нужна.</p>
+            </div>
+          </li>
+          <li>
+            <span class="process__num">03</span>
+            <div>
+              <h3>Менеджер позвонил</h3>
+              <p>Менеджер проверит наличие и назовёт итог.</p>
+            </div>
+          </li>
+          <li>
+            <span class="process__num">04</span>
+            <div>
+              <h3>Забрали или привезли</h3>
+              <p>Самовывоз, доставка по городу или в район.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--terms" aria-labelledby="terms-title">
+      <div class="container terms">
+        <div class="terms__intro">
+          <p class="kicker">Демо условия</p>
+          <h2 id="terms-title">Условия</h2>
+        </div>
+        <dl class="terms__list">
+          <div>
+            <dt>Цены</dt>
+            <dd>Видны всем. Точную сумму подтвердит менеджер.</dd>
+          </div>
+          <div>
+            <dt>Наличие</dt>
+            <dd>В демо условное. На релизе данные придут из 1С, но могут меняться за день.</dd>
+          </div>
+          <div>
+            <dt>Оплата</dt>
+            <dd>На сайте нет. Счёт, касса или договор.</dd>
+          </div>
+          <div>
+            <dt>Заказы</dt>
+            <dd>С сайта попадают в кабинет. В 1С вносим вручную.</dd>
+          </div>
+          <div>
+            <dt>Телефон</dt>
+            <dd>Можно просто позвонить и назвать артикулы.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="container cta-band__inner">
+        <div>
+          <p class="kicker kicker--light">Начните с прайса</p>
+          <h2 id="cta-title">Соберите заявку</h2>
+          <p>Неудобно собирать на сайте? Позвоните, менеджер примет заявку по телефону.</p>
+        </div>
+        <div class="cta-band__actions">
+          <a class="btn btn--accent btn--large" href="catalog.html">Перейти в каталог</a>
+          <a class="btn btn--light btn--large" href="contacts.html">Контакты склада</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

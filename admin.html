@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14352a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Кабинет заявок, Shau Trade (демо)</title>
+  <meta name="description" content="Демо-кабинет заявок: список заявок из localStorage, статусы, печать и проверка сценария для менеджера.">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body data-page="admin">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="admin-header">
+    <div class="container admin-header__inner">
+      <a class="wordmark wordmark--light" href="index.html" aria-label="Shau Trade, на главную">
+        <span class="wordmark__mark" aria-hidden="true">ST</span>
+        <span class="wordmark__name">Shau Trade</span>
+        <span class="wordmark__place">Кабинет</span>
+      </a>
+      <span class="admin-badge">Демо-кабинет без входа</span>
+      <a class="text-link admin-back" href="index.html">На сайт</a>
+    </div>
+  </header>
+
+  <main id="main" class="container admin-main">
+    <div class="admin-toolbar">
+      <div>
+        <p class="kicker">Заявки</p>
+        <h1>Кабинет заявок</h1>
+      </div>
+      <div class="admin-toolbar__actions">
+        <button class="btn btn--ghost" type="button" data-admin-seed>Добавить демо-заявку</button>
+        <button class="btn btn--primary" type="button" data-admin-refresh><span data-icon="document"></span> Обновить</button>
+      </div>
+    </div>
+
+    <p class="admin-note">
+      Заявки с сайта лежат в localStorage этого браузера и в 1С не уходят.
+      Статус менеджер меняет вручную.
+    </p>
+
+    <div class="admin-stats">
+      <div class="stat">
+        <p class="stat__label">Новых заявок</p>
+        <p class="stat__value" data-stat-new>0</p>
+      </div>
+      <div class="stat">
+        <p class="stat__label">Всего заявок</p>
+        <p class="stat__value" data-stat-total>0</p>
+      </div>
+      <div class="stat">
+        <p class="stat__label">Сумма по прайсу</p>
+        <p class="stat__value" data-stat-sum>0 ₸</p>
+      </div>
+    </div>
+
+    <div class="admin-filter">
+      <div class="admin-filter__chips" data-admin-filters role="group" aria-label="Фильтр заявок по статусу"></div>
+      <button class="text-button" type="button" data-admin-clear>Удалить все заявки</button>
+    </div>
+
+    <div class="admin-alert" data-admin-alert role="status" aria-live="polite" hidden></div>
+
+    <div class="state-panel" data-admin-loading>
+      <h2>Читаем заявки</h2>
+      <p>Читаем сохранённые заявки.</p>
+    </div>
+
+    <div class="state-panel" data-admin-error hidden role="alert">
+      <h2>Не удалось прочитать заявки</h2>
+      <p>Хранилище недоступно или данные повреждены. Обновите страницу или удалите заявки.</p>
+      <button class="btn btn--primary" type="button" data-admin-retry>Повторить</button>
+    </div>
+
+    <div class="state-panel" data-admin-empty hidden>
+      <h2>Заявок пока нет</h2>
+      <p>Здесь появятся заявки с сайта. Для проверки можно добавить демо-заявку.</p>
+      <button class="btn btn--primary" type="button" data-admin-seed>Добавить демо-заявку</button>
+    </div>
+
+    <div class="admin-list" data-admin-list hidden></div>
+
+    <p class="demo-note"><span class="demo-dot" aria-hidden="true"></span>Демо-кабинет. На релизе нужен вход и права доступа.</p>
+  </main>
+
+  <footer class="admin-footer">
+    <div class="container">
+      <p>Shau Trade, демо. <a href="privacy.html">Политика конфиденциальности</a></p>
+    </div>
+  </footer>
+</body>
+</html>

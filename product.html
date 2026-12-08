@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14352a">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Карточка товара, Shau Trade (демо)</title>
+  <meta name="description" content="Демо-карточка товара: цена по прайсу, фасовка, кратность заказа, характеристики и добавление в заявку.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/product.js" defer></script>
+</head>
+<body data-page="catalog">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="index.html">Главная</a>
+          <span aria-hidden="true">/</span>
+          <a href="catalog.html">Каталог</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-product-crumb>Товар</span>
+        </nav>
+        <h1 class="visually-hidden" data-product-fallback-title>Карточка товара</h1>
+      </div>
+    </div>
+
+    <div class="container" data-product-root>
+      <div class="state-panel" data-product-loading>
+        <h2>Загружаем товар</h2>
+        <p>Показываем карточку товара.</p>
+      </div>
+
+      <div data-product-content hidden></div>
+
+      <div class="state-panel" data-product-error hidden role="alert">
+        <h2>Товар не найден</h2>
+        <p>Ссылка битая или товар убрали из каталога. Откройте каталог и выберите другой товар.</p>
+        <a class="btn btn--primary" href="catalog.html">Вернуться в каталог</a>
+      </div>
+    </div>
+
+    <div class="container" data-related-wrap hidden>
+      <section class="related" aria-labelledby="related-title">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Рядом на складе</p>
+            <h2 id="related-title">Похожие позиции</h2>
+          </div>
+          <p class="section-head__note">Из той же группы. Наличие смотрите в карточке.</p>
+        </div>
+        <div class="product-grid" data-related-grid></div>
+      </section>
+    </div>
+
+    <p class="container demo-note"><span class="demo-dot" aria-hidden="true"></span>Демо-версия. Название, характеристики и цена условные, до сверки с 1С.</p>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14352a">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Каталог хозтоваров и бытовой химии, Shau Trade (демо)</title>
+  <meta name="description" content="Демо-каталог оптовых хозтоваров и бытовой химии: фильтры по группе и наличию, поиск по названию и артикулу, цены по прайсу.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+</head>
+<body data-page="catalog">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="index.html">Главная</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Каталог</span>
+        </nav>
+        <h1>Каталог</h1>
+        <p class="lead">
+          Цены базовые, наличие в демо условное. На релизе данные придут из 1С, до этого их вводят вручную.
+        </p>
+      </div>
+    </div>
+
+    <div class="container catalog-layout">
+      <details class="filters" id="filters" open>
+        <summary>Фильтры</summary>
+        <form class="filters__body" id="filters-form" aria-label="Фильтры каталога">
+          <button class="filters__close" type="button" data-filter-close><span data-icon="close"></span> Закрыть фильтры</button>
+
+          <fieldset class="filter-group">
+            <legend>Группа товаров</legend>
+            <div class="filter-list" data-filter-categories></div>
+          </fieldset>
+
+          <fieldset class="filter-group">
+            <legend>Наличие</legend>
+            <div class="filter-list">
+              <label><input type="checkbox" name="stock" value="in"> В наличии</label>
+              <label><input type="checkbox" name="stock" value="order"> Под заказ</label>
+              <label><input type="checkbox" name="stock" value="ask"> Уточнить</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="filter-group">
+            <legend>Бренд</legend>
+            <div class="filter-list" data-filter-brands></div>
+          </fieldset>
+
+          <div class="filter-actions">
+            <button class="btn btn--ghost btn--small btn--block" type="button" data-filter-reset>Сбросить фильтры</button>
+          </div>
+        </form>
+      </details>
+      <div class="filters-backdrop" data-filters-backdrop hidden></div>
+
+      <div>
+        <div class="catalog-quick" data-catalog-quick aria-label="Быстрый фильтр по группе"></div>
+
+        <div class="catalog-toolbar">
+          <div class="catalog-search">
+            <label class="visually-hidden" for="catalog-search">Поиск по названию или артикулу</label>
+            <input id="catalog-search" type="search" placeholder="Название или артикул" autocomplete="off" data-catalog-search>
+          </div>
+          <label class="visually-hidden" for="catalog-sort">Сортировка</label>
+          <select id="catalog-sort" class="catalog-sort" data-catalog-sort>
+            <option value="default">Сначала популярные</option>
+            <option value="price-asc">Цена: по возрастанию</option>
+            <option value="price-desc">Цена: по убыванию</option>
+            <option value="name">По названию</option>
+          </select>
+          <div class="catalog-view" role="group" aria-label="Вид каталога">
+            <button class="catalog-view__btn" type="button" data-view="grid" aria-pressed="true" aria-label="Показать плиткой"><span data-icon="grid"></span></button>
+            <button class="catalog-view__btn" type="button" data-view="list" aria-pressed="false" aria-label="Показать списком"><span data-icon="list"></span></button>
+          </div>
+        </div>
+
+        <div class="catalog-active" data-active-filters hidden>
+          <span class="catalog-active__label">Выбрано:</span>
+          <div class="filter-chips" data-filter-chips></div>
+          <button class="text-button" type="button" data-filter-reset-all>Сбросить всё</button>
+        </div>
+
+        <p class="catalog-count" data-catalog-count aria-live="polite"></p>
+
+        <div class="skeleton-grid" data-catalog-loading aria-hidden="true">
+          <div class="skeleton-card">
+            <div class="skeleton skeleton-card__media"></div>
+            <div class="skeleton-card__body">
+              <div class="skeleton skeleton-line skeleton-line--short"></div>
+              <div class="skeleton skeleton-line skeleton-line--long"></div>
+              <div class="skeleton skeleton-line skeleton-line--medium"></div>
+              <div class="skeleton skeleton-line skeleton-line--price"></div>
+            </div>
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton skeleton-card__media"></div>
+            <div class="skeleton-card__body">
+              <div class="skeleton skeleton-line skeleton-line--short"></div>
+              <div class="skeleton skeleton-line skeleton-line--long"></div>
+              <div class="skeleton skeleton-line skeleton-line--medium"></div>
+              <div class="skeleton skeleton-line skeleton-line--price"></div>
+            </div>
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton skeleton-card__media"></div>
+            <div class="skeleton-card__body">
+              <div class="skeleton skeleton-line skeleton-line--short"></div>
+              <div class="skeleton skeleton-line skeleton-line--long"></div>
+              <div class="skeleton skeleton-line skeleton-line--medium"></div>
+              <div class="skeleton skeleton-line skeleton-line--price"></div>
+            </div>
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton skeleton-card__media"></div>
+            <div class="skeleton-card__body">
+              <div class="skeleton skeleton-line skeleton-line--short"></div>
+              <div class="skeleton skeleton-line skeleton-line--long"></div>
+              <div class="skeleton skeleton-line skeleton-line--medium"></div>
+              <div class="skeleton skeleton-line skeleton-line--price"></div>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="visually-hidden">Товары в каталоге</h2>
+        <div class="product-grid" data-catalog-grid hidden></div>
+
+        <div class="state-panel" data-catalog-empty hidden>
+          <h2>Ничего не нашлось</h2>
+          <p>Сбросьте фильтры или ищите по артикулу. Если товар нужен срочно, позвоните на склад.</p>
+          <button class="btn btn--primary" type="button" data-filter-reset>Сбросить фильтры</button>
+          <p><a class="text-link" href="tel:+77142000000">+7 (7142) 00-00-00</a></p>
+        </div>
+
+        <div class="state-panel" data-catalog-error hidden role="alert">
+          <h2>Каталог не загрузился</h2>
+          <p>Обновите страницу или откройте прайс-лист. Если ошибка повторится, позвоните.</p>
+          <button class="btn btn--primary" type="button" data-catalog-retry>Повторить</button>
+          <p><a class="text-link" href="price.html">Открыть прайс-лист</a></p>
+        </div>
+
+        <p class="demo-note"><span class="demo-dot" aria-hidden="true"></span>Демо-каталог. 18 позиций, бренды и цены условные, до загрузки из 1С.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

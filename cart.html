@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14352a">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Заявка, Shau Trade (демо)</title>
+  <meta name="description" content="Демо-корзина и форма заявки: без онлайн-оплаты, менеджер подтверждает наличие и итоговую сумму.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/cart.js" defer></script>
+</head>
+<body data-page="cart">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="index.html">Главная</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Заявка</span>
+        </nav>
+        <h1>Заявка</h1>
+        <p class="lead">
+          Проверьте состав и отправьте. Онлайн-оплаты нет, менеджер позвонит и подтвердит детали.
+        </p>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="state-panel" data-cart-loading>
+        <h2>Собираем заявку</h2>
+        <p>Проверяем сохранённые позиции.</p>
+      </div>
+
+      <div class="state-panel" data-cart-error hidden role="alert" tabindex="-1">
+        <h2>Не удалось сохранить заявку</h2>
+        <p>Браузер не дал сохранить заявку. Позиции останутся в памяти до перезагрузки. Если ошибка повторится, позвоните на склад.</p>
+        <a class="btn btn--primary" href="tel:+77142000000">Позвонить +7 (7142) 00-00-00</a>
+      </div>
+
+      <div class="print-only cart-print-head">
+        <p class="cart-print-head__brand">Shau Trade, Костанай</p>
+        <p>Лист заявки, демо</p>
+        <p>Дата: <span data-cart-print-date></span></p>
+      </div>
+
+      <div class="cart-layout" data-cart-layout hidden>
+        <div>
+          <div class="state-panel" data-cart-empty hidden>
+            <h2>В заявке пока пусто</h2>
+            <p>Добавьте товар или артикулы ниже. Контакты понадобятся только при отправке.</p>
+            <a class="btn btn--primary" href="catalog.html">Открыть каталог</a>
+          </div>
+
+          <div class="cart-head">
+            <div>
+              <h2>Состав заявки</h2>
+              <p class="cart-head__note" data-cart-note></p>
+            </div>
+            <button class="btn btn--ghost btn--small" type="button" data-cart-print>Печать листа</button>
+          </div>
+
+          <ul class="cart-items" data-cart-items aria-label="Товары в заявке"></ul>
+
+          <details class="quick-order" data-quick-order>
+            <summary>Быстрый заказ по артикулам</summary>
+            <div class="quick-order__body">
+              <p>По строке: артикул и количество. Без количества добавим одну упаковку.</p>
+              <label class="visually-hidden" for="quick-order-input">Артикулы и количество</label>
+              <textarea id="quick-order-input" data-quick-order-input rows="4" placeholder="ST-0001 4&#10;ST-0004 8&#10;ST-0010 10"></textarea>
+              <div class="quick-order__actions">
+                <button class="btn btn--primary" type="button" data-quick-order-add>Добавить в заявку</button>
+                <span class="quick-order__result" data-quick-order-result role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </details>
+
+          <div class="success-panel" data-cart-success hidden tabindex="-1">
+            <span class="success-panel__stamp">Заявка принята</span>
+            <h2>Номер <span data-success-number>З-0001</span></h2>
+            <p data-success-summary></p>
+            <p class="success-panel__words" data-success-words></p>
+            <p>Это демо. Заявка сохранилась только в этом браузере. На рабочем сайте она попадёт в кабинет менеджера.</p>
+            <div class="success-panel__actions">
+              <a class="btn btn--primary" href="catalog.html">Вернуться в каталог</a>
+              <a class="btn btn--ghost" href="admin.html">В кабинет (демо)</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="cart-summary" data-cart-summary aria-labelledby="summary-title">
+          <h2 id="summary-title">Итого по прайсу</h2>
+          <div class="summary-row"><span>Позиций</span><span data-summary-positions>0</span></div>
+          <div class="summary-row"><span>Упаковок</span><span data-summary-units>0</span></div>
+          <div class="summary-total"><span>Сумма</span><span data-summary-total>0 ₸</span></div>
+          <p class="summary-words" data-summary-words></p>
+          <p class="form-note">Доставку и скидку скажет менеджер. Цены в заявке не фиксируют сделку.</p>
+
+          <form class="checkout-form" data-checkout-form novalidate>
+            <h2>Куда перезвонить</h2>
+            <p class="form-note" data-form-hint>Поля со звёздочкой обязательны.</p>
+            <div class="form-error" data-form-error hidden role="alert"></div>
+
+            <div class="field">
+              <label for="order-name">Имя <span aria-hidden="true">*</span></label>
+              <input id="order-name" name="name" type="text" autocomplete="name" required aria-describedby="order-name-error">
+              <p class="field__error" id="order-name-error">Укажите имя.</p>
+            </div>
+
+            <div class="field">
+              <label for="order-phone">Телефон <span aria-hidden="true">*</span></label>
+              <input id="order-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (7142) 00-00-00" required aria-describedby="order-phone-error">
+              <p class="field__error" id="order-phone-error">Нужен номер, минимум 10 цифр.</p>
+            </div>
+
+            <div class="field">
+              <label for="order-company">Компания или магазин</label>
+              <input id="order-company" name="company" type="text" autocomplete="organization">
+            </div>
+
+            <div class="field">
+              <label for="order-email">Email для счёта</label>
+              <input id="order-email" name="email" type="email" autocomplete="email" placeholder="mail@example.kz" aria-describedby="order-email-error">
+              <p class="field__error" id="order-email-error">Проверьте email.</p>
+            </div>
+
+            <div class="field">
+              <label for="order-comment">Комментарий</label>
+              <textarea id="order-comment" name="comment" rows="3" placeholder="Адрес доставки, удобное время, пожелания по замене"></textarea>
+            </div>
+
+            <div class="field">
+              <label class="checkbox" for="order-consent">
+                <input id="order-consent" name="consent" type="checkbox" required aria-describedby="order-consent-error">
+                <span>Согласен на обработку данных для ответа на заявку. <a href="privacy.html">Политика конфиденциальности</a>.</span>
+              </label>
+              <p class="field__error" id="order-consent-error">Без согласия не примем.</p>
+            </div>
+
+            <button class="btn btn--accent btn--large btn--block" type="submit">Отправить заявку</button>
+            <p class="form-note">Ничего не списываем, это только заявка.</p>
+            <button class="text-button cart-clear" type="button" data-cart-clear>Очистить заявку</button>
+          </form>
+        </aside>
+      </div>
+
+      <p class="demo-note"><span class="demo-dot" aria-hidden="true"></span>Демо. Заявки хранятся только в этом браузере и на сервер не уходят.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

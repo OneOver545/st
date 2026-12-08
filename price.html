@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14352a">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Прайс-лист, Shau Trade (демо)</title>
+  <meta name="description" content="Демо-прайс-лист оптовых хозтоваров и бытовой химии: артикул, фасовка, кратность, наличие и базовая цена.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/price.js" defer></script>
+</head>
+<body data-page="price">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="index.html">Главная</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Прайс-лист</span>
+        </nav>
+        <h1>Прайс-лист</h1>
+        <p class="lead">
+          Цены базовые, без скидок. Список можно распечатать или выгрузить в CSV.
+        </p>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="print-only price-print-head">
+        <p class="price-print-head__brand">Shau Trade, Костанай</p>
+        <p>Прайс-лист, демо. Дата: <span data-price-print-date></span></p>
+        <p>Цены базовые. Наличие и итог подтверждает менеджер.</p>
+      </div>
+
+      <div class="price-toolbar">
+        <div class="price-toolbar__filters">
+          <label class="visually-hidden" for="price-category">Группа товаров</label>
+          <select id="price-category" data-price-category>
+            <option value="">Все группы</option>
+          </select>
+          <label class="visually-hidden" for="price-search">Поиск по прайсу</label>
+          <input id="price-search" type="search" placeholder="Название или артикул" autocomplete="off" data-price-search>
+        </div>
+        <div class="price-toolbar__actions">
+          <button class="btn btn--ghost" type="button" data-price-csv>Выгрузить CSV</button>
+          <button class="btn btn--primary" type="button" data-price-print><span data-icon="print"></span> Распечатать</button>
+        </div>
+      </div>
+
+      <p class="catalog-count" data-price-count aria-live="polite"></p>
+
+      <div class="table-wrap">
+        <table class="price-table" data-price-table>
+          <caption class="visually-hidden">Демо-прайс, цены условные</caption>
+          <thead>
+            <tr>
+              <th scope="col">Артикул</th>
+              <th scope="col">Товар</th>
+              <th scope="col">Фасовка</th>
+              <th scope="col">Кратность</th>
+              <th scope="col">Наличие</th>
+              <th scope="col">Цена</th>
+            </tr>
+          </thead>
+          <tbody data-price-body>
+            <tr><td colspan="6">Загружаем прайс...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="state-panel" data-price-empty hidden>
+        <h2>В прайсе нет таких позиций</h2>
+        <p>Сбросьте поиск или выберите другую группу. В демо-списке не все позиции из 1С.</p>
+        <button class="btn btn--primary" type="button" data-price-reset>Показать весь прайс</button>
+      </div>
+
+      <div class="state-panel" data-price-error hidden role="alert">
+        <h2>Прайс не загрузился</h2>
+        <p>Не удалось прочитать данные. Обновите страницу или позвоните на склад.</p>
+        <button class="btn btn--primary" type="button" data-price-retry>Повторить</button>
+      </div>
+
+      <p class="demo-note"><span class="demo-dot" aria-hidden="true"></span>Демо-прайс. Цены, артикулы и наличие условные. Итог подтвердит менеджер.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>
